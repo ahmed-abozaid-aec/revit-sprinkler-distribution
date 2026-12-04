@@ -9,7 +9,9 @@ Places sprinklers in rectangular Spaces or Rooms using the smallest centered gri
 
 *Individual project. KAITECH BIM Application Development graduation project. Built for Revit 2018–2027, tested in 2024–2027.*
 
-![Selecting spaces and running the distribution in Revit](evidence/screenshots/sprinkler-demo.gif)
+![Running the distribution in Revit: 46 sprinklers placed in 8 spaces in one click](evidence/screenshots/sprinkler-demo.gif)
+
+*[Watch the 30-second demo](evidence/demo/sprinkler-demo.mp4): opening the add-in, the distribution, the three hazard profiles, the manual-elevation fallback and a repeated run with no duplicates.*
 
 ## The problem
 
