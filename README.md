@@ -23,6 +23,7 @@ Placing sprinklers by hand, room by room, is slow, and every room has to be chec
 - Validates that each boundary is a true rectangle, including rotated ones.
 - Lets the user choose the spaces, a loaded sprinkler type, a light, ordinary or extra hazard profile, and automatic ceiling detection or a manual elevation.
 - Finds the grid with the fewest sprinklers that satisfies every limit.
+- Flags a space with no ceiling above it for review instead of guessing an elevation.
 - Refuses a point that already has a sprinkler, so a repeated run does not stack duplicates.
 - Reports planned and created counts for each space.
 
@@ -32,9 +33,69 @@ Placing sprinklers by hand, room by room, is slow, and every room has to be chec
 
 ![Ceiling plan before and after the distribution](evidence/screenshots/sprinkler-before-after.png)
 
+One run placed 46 ceiling-hosted sprinklers in 8 spaces. Hall 109 has no ceiling above it, so it was flagged and then filled with 8 level-based sprinklers at a manual elevation (see [No ceiling above the space](#no-ceiling-above-the-space)).
+
 The rotated Server Room gets a grid along its own axes. The curved Reception is not a rectangle, so it is listed but cannot be selected.
 
-![Close-up of the placed sprinklers](evidence/screenshots/sprinkler-result-detail.png)
+![Close-up of the rotated Server Room with its own grid](evidence/screenshots/sprinkler-result-detail.png)
+
+## Hazard profiles
+
+| Profile | Max area per sprinkler | Spacing | Distance to wall |
+|---|---|---|---|
+| Light | 18.6 m² | 1.8 – 4.6 m | 0.10 – 2.3 m |
+| Ordinary | 12.1 m² | 1.8 – 4.6 m | 0.10 – 2.3 m |
+| Extra | 8.4 m² | 1.8 – 3.7 m | 0.10 – 1.85 m |
+
+The same hall (17.30 × 6.00 m) with each profile:
+
+![Hall 109 with light, ordinary and extra hazard: 8, 10 and 14 sprinklers](evidence/screenshots/sprinkler-hazards.png)
+
+## Worked example: Office 101
+
+Office 101 is 9.80 × 5.59 m. With the light hazard profile the add-in places a 3 × 2 grid, 6 sprinklers:
+
+| | Along 9.80 m | Along 5.59 m | Limit |
+|---|---|---|---|
+| Spacing | 9.80 / 3 = 3.267 m | 5.59 / 2 = 2.795 m | 1.8 – 4.6 m |
+| Distance to wall | 1.633 m | 1.398 m | 0.10 – 2.3 m |
+| Area per sprinkler | 3.267 × 2.795 = 9.13 m² | | 18.6 m² |
+
+Every smaller grid breaks a limit: two columns put 4.90 m between sprinklers, and one row leaves 2.795 m to the wall.
+
+![Office 101 with the 3 by 2 grid and its dimensions](evidence/screenshots/sprinkler-worked-example.png)
+
+## Spaces it will not guess about
+
+### Not a rectangle
+
+Curved or irregular spaces stay in the list for reference, but they cannot be selected. The row tooltip gives the reason.
+
+![Locked rows with the reason shown in a tooltip](evidence/screenshots/sprinkler-rejected-spaces.png)
+
+### No ceiling above the space
+
+Automatic placement needs a horizontal ceiling above every calculated point. When there is none, the space is flagged and nothing is placed. A manual elevation works only with a level-based family, so a ceiling-hosted family is blocked with a clear message.
+
+![Four steps: flagged, blocked, switch family, placed at 3.5 m](evidence/screenshots/sprinkler-ceiling-fallback.png)
+
+### A second run
+
+Running the same spaces again creates nothing, and the status says why for each space.
+
+![Second run: 0 sprinklers created, no duplicates](evidence/screenshots/sprinkler-no-duplicates.png)
+
+## Installer
+
+One setup for Revit 2024 to 2027. It installs for the current Windows account without administrator rights, uses each Revit version's own .NET runtime, and refuses to run while Revit is open.
+
+![Setup window before and after installing](evidence/screenshots/sprinkler-installer.png)
+
+## Light and dark themes
+
+The window follows the Windows app theme, or can be set to Light or Dark.
+
+![The window in light and dark themes](evidence/screenshots/sprinkler-themes.png)
 
 ## How it works
 
@@ -71,4 +132,4 @@ Spaces and Rooms, `RevitLinkInstance` and link transforms, ceilings, `FamilyPlac
 
 ---
 
-[Ahmed Abozaid](https://github.com/ahmed20abozaid24-sudo) · Project documentation only. Source code is not included.
+[Ahmed Abozaid](https://github.com/ahmed20abozaid24-sudo) · BIM Developer · [Portfolio](https://ahmed20abozaid24-sudo.github.io/) · Project documentation only. Source code is not included.
