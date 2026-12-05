@@ -13,6 +13,8 @@ Places sprinklers in rectangular Spaces or Rooms using the smallest centered gri
 
 **[▶ Watch the full 2-minute walkthrough on YouTube](https://youtu.be/dlzocJSIecM)**: the options, the three hazard profiles, a 46-sprinkler run, the no-ceiling fallback, a repeated run, the installer and the tests.
 
+**[Read the full case study](https://ahmed20abozaid24-sudo.github.io/sprinkler-distribution/)** on the portfolio website.
+
 *Short version: [30-second demo clip](evidence/demo/sprinkler-demo.mp4).*
 
 ## The problem
